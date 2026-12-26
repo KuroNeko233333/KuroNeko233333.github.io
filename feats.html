@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="catalog-web" content="b2006b253e6b">
+  <meta name="catalog-version" content="2026-12-26 (17a5a30)">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>专长 · 5e全书</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/fonts.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/theme.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="theme.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/shell.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="shell.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/uni-ui.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="card-view.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/card.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="option-view.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/reading.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="reading.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="dm-tools.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="classes.css?v=b2006b253e6b">
+  <script>{let p="system";try{const s=localStorage.getItem("5etools-uni.theme");if(s==="day"||s==="night"||s==="system")p=s;}catch(e){}const d=document.documentElement;d.dataset.uniThemePref=p;d.dataset.uniTheme=p==="system"?(window.matchMedia?.("(prefers-color-scheme: dark)").matches?"night":"day"):p;}</script>
+  <script>try{if(localStorage.getItem("5etools-uni.plain")==="1")document.documentElement.dataset.uniPlain="1";}catch(e){}</script>
+  <script>{let m=null;try{m=localStorage.getItem("5etools-uni.motion");}catch(e){}document.documentElement.dataset.motion=m==="0"?"off":m==="1"?"on":window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?"off":"on";}</script>
+  <link rel="stylesheet" href="statgen.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="kit/motion.css?v=b2006b253e6b">
+  <link rel="stylesheet" href="motion.css?v=b2006b253e6b">
+  <script src="shell.js?v=b2006b253e6b" type="module"></script>
+</head>
+<body>
+  <nav id="bar" aria-label="主导航">
+    <a id="brand" href="index.html" title="5e全书 · 返回大厅" aria-label="5e全书 · 返回大厅"><b></b><span>5e全书</span></a>
+    <div id="tabs" role="navigation" aria-label="页面"></div>
+    <button id="sbsearch" title="全站搜索（/）" aria-label="全站搜索"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><span>全站搜索</span><kbd>/</kbd></button>
+    <button id="range" type="button" popovertarget="range-panel" title="收录范围与规则版本" aria-label="收录范围与规则版本"><small id="range-label">收录</small><span id="range-mode"></span><b>·</b><span id="range-ed"></span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6.5 4 4 4-4"/></svg></button>
+    <button id="theme" type="button" title="切换主题（亮色 / 暗色 / 跟随系统）" aria-label="切换主题（亮色 / 暗色 / 跟随系统）"></button>
+    <button id="settings" type="button" popovertarget="settings-panel" title="语言、译本与资料设置" aria-label="语言、译本与资料设置"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h7M12.5 4.5h1M2.5 11.5h1M6.5 11.5h7"/><circle cx="11" cy="4.5" r="1.5"/><circle cx="5" cy="11.5" r="1.5"/></svg></button>
+  </nav>
+  <div id="range-panel" popover aria-label="收录范围与规则版本">
+    <p class="range-title">收录范围</p><div id="switch" aria-label="来源模式"></div><p id="range-note" class="setting-note"></p>
+    <p class="range-title">规则版本</p><div id="edsw" aria-label="版本"></div><p id="ed-note" class="setting-note"></p>
+  </div>
+  <div id="footsteps">
+    <button id="trail-back" type="button" title="返回" aria-label="返回" hidden><svg class="uni-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3.5M7 4.5 3.5 8 7 11.5"/></svg><span class="trail-to"></span></button>
+    <button id="trail-forward" type="button" title="前进" aria-label="前进" hidden><span class="trail-to"></span><svg class="uni-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M9 4.5 12.5 8 9 11.5"/></svg></button>
+    <button id="trail-more" type="button" popovertarget="trail-menu" title="这个标签页里看过的条目" hidden><span class="trail-more-label">浏览记录</span> <small></small><svg class="uni-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6.5 4 4 4-4"/></svg></button>
+  </div>
+  <div id="trail-menu" popover></div>
+  <header id="settings-panel" popover>
+    <h1>设置</h1>
+    <div class="setting-group">
+      <p class="range-title" data-title-en="Scope">资料范围</p>
+      <div id="settings-switch" class="seg-track" aria-label="资料范围"></div>
+      <p id="scope-note" class="setting-note"></p>
+    </div>
+    <div class="setting-group">
+      <p class="range-title" data-title-en="Edition">规则版本</p>
+      <div id="settings-edsw" class="seg-track" aria-label="规则版本"></div>
+    </div>
+    <div class="setting-group">
+      <p class="range-title" data-title-en="Language">优先语言</p>
+      <div id="settings-langsw" class="seg-track" aria-label="优先语言"></div>
+    </div>
+    <label class="setting-plain"><input type="checkbox" id="zh-alts-on" checked> <span id="zh-alts-setting-text">显示不同译本切换</span></label>
+    <label class="setting-plain"><input type="checkbox" id="cjk-spacing-on" checked> <span id="cjk-spacing-setting-text">中西文与数字之间加空格</span></label>
+    <label class="setting-plain"><input type="checkbox" id="mechanics-on"> <span id="mechanics-on-setting-text">显示结构按钮</span></label>
+    <label id="mechanics-default-label" class="setting-plain setting-sub" hidden><input type="checkbox" id="mechanics-default-on"> <span id="mechanics-setting-text">默认展开条目的规则结构拆解</span></label>
+    <label id="plain-label" class="setting-plain"><input type="checkbox" id="plain"> 简洁版：大厅不显示图片和说明文字</label>
+    <label class="setting-plain"><input type="checkbox" id="motion" checked> 动画效果</label>
+    <label class="setting-plain"><input type="checkbox" id="reviews-on" checked> 显示站长评价（档位、点评、批注）</label>
+    <label class="setting-plain"><input type="checkbox" id="backlinks-fuzzy-on" checked> <span id="backlinks-fuzzy-setting-text">反查模糊匹配</span></label>
+    <p id="backlinks-fuzzy-note" class="setting-note setting-sub">开启后合并关联重印版本的引用（尤其用于连通 2014 与 2024 版规则重印条目）。</p>
+    <details id="manual" hidden>
+      <summary>手动选书</summary>
+      <p id="manual-loading" role="status">正在读取书目…</p>
+      <fieldset id="manual-controls" disabled>
+        <div class="manual-search">
+          <input id="manual-query" type="search" placeholder="搜索中文书名、英文书名或缩写" aria-label="搜索书目" autocomplete="off">
+          <output id="manual-total" aria-live="polite"></output>
+        </div>
+        <div class="manual-presets" aria-label="快捷勾选">
+          <button type="button" data-manual-preset="rec">照推荐勾选</button>
+          <button type="button" data-manual-preset="official">只勾官方</button>
+          <button type="button" data-manual-preset="all">全选</button>
+          <button type="button" data-manual-preset="none">全不选</button>
+        </div>
+        <p class="setting-note">勾选 = 显示这些书的内容；排除 = 一定隐藏命中的条目，即使相关的其他书已勾选。</p>
+        <p id="manual-legacy-note" class="setting-note" hidden></p>
+        <div id="sources" data-scroll-preserve="manual-sources"></div>
+        <p id="manual-empty" class="setting-note" role="status" hidden>没有符合的书目。</p>
+      </fieldset>
+    </details>
+    <details id="version-info">
+      <summary>资料版本</summary><div><span id="revision">正在读取…</span><p id="status-note" role="status"></p></div>
+    </details>
+  </header>
+  <small id="status-alert" role="status"></small>
+  <main hidden>
+    <section class="catalog" aria-label="条目目录">
+      <div class="catalog-head">
+        <div class="query"><button id="filter-button" type="button" title="高级筛选与排序" aria-label="高级筛选与排序"><svg class="uni-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11L9.4 8.2v4.3l-2.8 1.2V8.2z"/></svg></button>
+          <label><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><input id="search" type="search" aria-label="搜索列表" placeholder="检索中英文名称…"></label>
+          <button id="reset-list" title="重置筛选" aria-label="重置筛选"><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.3-3.4"/><path d="M3 3.2v2.8h2.8"/></svg></button><button id="hide-list" type="button" title="收起列表" aria-label="收起列表"><svg class="uni-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11M11.5 5.5 9 8l2.5 2.5"/></svg></button></div>
+        <div class="catalog-meta"><button id="toggle-quick" type="button" aria-expanded="true" aria-controls="quick" title="收起快筛" aria-label="收起快筛" hidden><span>快筛</span><svg class="uni-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6.5 4 4 4-4"/></svg></button><div id="list-sort" class="list-sort"><select id="quick-sort" aria-label="列表排序"></select><button id="quick-dir" type="button" title="切换升序 / 降序" aria-label="切换升序 / 降序"><svg class="uni-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M4.5 7 8 3.5 11.5 7"/></svg></button></div><output id="count" aria-live="polite">正在读取…</output></div>
+        <div id="quick" class="quick-filters" data-scroll-preserve="quick-filters"><div id="quick-body"><div id="quick-first"></div><div id="quick-second"></div><div id="quick-third" hidden></div></div><div id="quick-summary" hidden></div><div id="chips" hidden></div></div>
+        <div id="family-sort" hidden></div>
+      </div>
+      <section id="mundane-section" class="list-section">
+        <div id="list" class="viewport" tabindex="0" aria-label="条目列表" data-scroll-preserve="catalog-list"><div id="space" class="space"><div id="rows" class="rows"></div></div></div></section>
+      <p id="list-outside" role="status" hidden></p>
+    </section>
+    <section class="document"><button id="show-list" type="button" title="显示列表" aria-label="显示列表" hidden><svg class="uni-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11M9 5.5 11.5 8 9 10.5"/></svg><span class="show-list-label">列表</span></button><div id="detail-tools"><div id="detail-tabs"></div></div><article id="detail" aria-label="条目详情" tabindex="-1"></article></section>
+  </main>
+  <section id="reading" aria-live="off" tabindex="-1"></section>
+  <dialog id="global-search" aria-label="全站搜索">
+    <label class="gs-field"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><input type="search" id="global-query" role="combobox" aria-label="全站搜索" aria-autocomplete="list" aria-controls="global-results" aria-expanded="false" placeholder="名称、来源或页码，中英文均可…" autocomplete="off" spellcheck="false"><button id="global-close" class="uni-dialog-close gs-close" type="button" title="关闭" aria-label="关闭"><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></label>
+    <p id="global-status" role="status"></p>
+    <div id="global-results" data-scroll-preserve="global-results" aria-label="搜索结果"></div>
+  </dialog>
+  <dialog id="filters" aria-labelledby="filter-title">
+    <div class="dialog-heading"><h2 id="filter-title">筛选</h2><button id="filters-close" class="uni-dialog-close" type="button" title="关闭" aria-label="关闭"><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="filter-controls">
+      <label>条件 <select id="field"></select></label>
+      <label id="filter-kind">匹配 <select id="operator"><option value="include">包含</option><option value="exclude">排除</option></select></label>
+      <label id="filter-value-label">值 <select id="filter-value"></select></label>
+      <label id="minimum-label" hidden>最小 <input id="minimum" type="number" step="any"></label>
+      <label id="maximum-label" hidden>最大 <input id="maximum" type="number" step="any"></label>
+      <button type="button" id="add-filter">添加条件</button>
+    </div>
+    <div id="spell-filter-opts" class="filter-controls" hidden><button type="button" id="caster-variant-toggle" class="chip" aria-pressed="false">含可选扩展法术</button></div>
+    <div id="conditions"></div>
+    <div class="columns" aria-label="排序"></div>
+    <div class="filter-controls">
+      <label>排序 <select id="order-field"></select></label><button id="reverse" type="button" title="当前升序，点击改为降序" aria-label="当前升序，点击改为降序"><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M4.5 7 8 3.5 11.5 7"/></svg></button>
+      <button type="button" id="reset">重置筛选与排序</button>
+    </div>
+  </dialog>
+  <div id="monster-tools" popover aria-label="怪物数值设置"></div>
+  <aside id="preview" aria-label="条目预览" hidden></aside>
+  <div id="source-tip" class="uni-source-tip" role="tooltip" hidden></div>
+  <div id="backlink-tip" class="uni-source-tip uni-bl-tip" role="tooltip" hidden></div>
+  <dialog id="image-view" aria-label="查看大图（点击或按 Esc 关闭）"><img alt=""></dialog>
+  <button id="dice-open" type="button" title="打开骰盘" aria-label="打开骰盘" aria-controls="dice-box" aria-expanded="false"><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 9.5 4-4 4 4"/></svg></button>
+  <section id="dice-box" aria-label="骰盘" hidden>
+    <div class="dice-head"><strong>掷骰盘</strong><button id="dice-close" type="button" title="收起骰盘" aria-label="收起骰盘"><svg class="uni-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div id="dice-log" role="log"></div>
+    <form id="dice-form"><input id="dice-input" aria-label="骰式" placeholder="输入骰式，如 2d6+3 或 /help" autocomplete="off" spellcheck="false"></form>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

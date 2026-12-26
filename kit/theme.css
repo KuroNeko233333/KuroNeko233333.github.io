@@ -1,0 +1,53 @@
+/* Shared component kit: palette and type. Day is the default; night is `data-uni-theme="night"` on the root. */
+:root {
+  --v3-paper: #f3eee3; --v3-card: #fffdf8; --v3-panel: #ebe4d4; --v3-deep: #e3d9c3;
+  --v3-ink: #2a2320; --v3-ink2: #6b6055; --v3-ink3: #a3968a;
+  --bk-head: #7a1a18; --bk-num: #7a1a18; --bk-die: rgba(122,26,24,.08);
+  --v3-red: var(--bk-head); --v3-gold: #a98a45; --bk-gold: var(--v3-gold); --bk-line-gold: #cdb98e; --bk-danger: #a8362a;
+  --v3-rule: #e6dcc8; --v3-rule2: #efe8d9; --v3-link: #7a1a18;
+  --v3-k-off24: #225e96; --v3-k-off14: #4f6b82; --v3-k-ours: #753c8a; --v3-k-3p: #88415f; --v3-k-ua: #2b7d55;
+  --bk-bar: #270d0c; --bk-bar-ink: #f1e3c6; --bk-glow: transparent;
+  --bk-shadow: 0 18px 40px -26px rgba(90,58,26,.55);
+  --bk-selected-ink: #fffaf0;
+  --bk-heading-font: "Book Headings", "Book Text", "Book Symbols", serif;
+  /* Reading text. No generic serif at the end: on Windows that is SimSun, worse than the sans fallback. */
+  --bk-body-font: "Book Latin", "Book Text", "Book Symbols", serif;
+  --bk-latin-font: "Book Latin", "Book Text", "Book Symbols", serif;
+  --nt-font: "Book UI", "Book Symbols", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  --paper: var(--v3-paper);
+
+  --bk-row-stripe: color-mix(in srgb, var(--v3-deep) 70%, var(--v3-card));
+
+  --bk-page-scroll-thumb: #d9c8a0;
+  --bk-page-modal-overlay: rgba(50, 25, 5, .28);
+  --bk-text-table-heading: #4b3a26;
+
+  --bk-btn-hover-wash: rgba(130, 32, 0, .06);
+  --bk-btn-selected-wash: rgba(130, 32, 0, .08);
+  --bk-btn-navigation-hover: rgba(130, 32, 0, .07);
+  --bk-btn-card-hover-bg: var(--v3-card);
+
+  color-scheme: light;
+}
+
+:root[data-uni-theme="night"] {
+  --v3-paper: #12100d; --v3-card: #1a1713; --v3-panel: #1f1b16; --v3-deep: #272119;
+  --v3-ink: #ebe2d0; --v3-ink2: #b0a28b; --v3-ink3: #76695a;
+  --bk-head: #e7bf8c; --bk-num: #f0a47a; --bk-die: rgba(233,150,100,.12);
+  --v3-gold: #c9a961; --bk-line-gold: #5a4a2c; --bk-danger: #ec8a79; --v3-rule: #2c261e; --v3-rule2: #231e18; --v3-link: #e7bf8c;
+  --v3-k-off24: #8fbbe6; --v3-k-off14: #a9bccb; --v3-k-ours: #c99ddb; --v3-k-3p: #e3a2c6; --v3-k-ua: #7cc49c;
+  --bk-bar: #0a0807; --bk-bar-ink: #e9d6ae; --bk-glow: rgba(226,110,48,.30);
+  --bk-shadow: 0 24px 50px -24px rgba(0,0,0,.85);
+  --bk-selected-ink: #17120e;
+
+  --bk-page-scroll-thumb: var(--v3-panel);
+  --bk-page-modal-overlay: rgba(6, 4, 3, .62);
+  --bk-text-table-heading: var(--v3-ink2);
+
+  --bk-btn-hover-wash: color-mix(in srgb, var(--bk-head) 6%, transparent);
+  --bk-btn-selected-wash: color-mix(in srgb, var(--bk-head) 8%, transparent);
+  --bk-btn-navigation-hover: color-mix(in srgb, var(--bk-head) 7%, transparent);
+  --bk-btn-card-hover-bg: var(--v3-card);
+
+  color-scheme: dark;
+}

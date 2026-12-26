@@ -1,0 +1,140 @@
+/* Shared component kit: browsing trail, easing and every enter / leave motion. Load it after the page's own stylesheets. */
+#footsteps{height:auto;min-height:32px;flex:none;min-width:0;display:flex;align-items:center;gap:6px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--v3-panel);border-bottom:1px solid var(--bk-line-gold);color:var(--v3-ink);z-index:1;font-size:12.5px;overflow:hidden}
+#footsteps[hidden],#footsteps [hidden]{display:none}
+#footsteps>button{flex:0 1 auto;display:inline-flex;align-items:center;gap:5px;height:26px;line-height:26px;padding:0 9px;border:0;border-radius:4px;background:transparent;color:var(--v3-ink2);white-space:nowrap;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis}
+#footsteps>button:disabled{opacity:.38;cursor:default}
+#footsteps>button:is(#trail-back,#trail-forward){padding:0 10px 0 8px;border-radius:999px;background:color-mix(in srgb,var(--v3-card) 75%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bk-line-gold) 65%,transparent)}
+#footsteps>button>svg{flex:none;color:var(--v3-ink2)}
+#footsteps>button:hover{background:var(--v3-card);box-shadow:inset 0 0 0 1px var(--v3-rule)}
+#footsteps>button:is(#trail-back,#trail-forward):hover{background:var(--v3-card);box-shadow:inset 0 0 0 1px var(--v3-gold)}
+.trail-to{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.trail-to small{font-size:11px;font-weight:400;color:var(--v3-ink2)}
+.trail-to small::after{content:"·";margin:0 4px;opacity:.65}
+#trail-back .trail-to{color:var(--v3-red);font-weight:700}
+:root[data-uni-theme=night] #trail-back .trail-to{color:var(--v3-gold)}
+#trail-forward{opacity:.8}
+#trail-more{flex:none;margin-left:auto;align-items:center}
+#trail-more small{font-size:10.5px;padding:0 5px;border-radius:3px;background:var(--v3-deep);color:var(--v3-ink2)}
+#trail-menu{position:fixed;inset:auto;margin:0;gap:1px;width:min(340px,calc(100vw - 16px));max-height:min(65dvh,460px);overflow:auto;padding:5px;background:var(--v3-card);color:var(--v3-ink);border:1px solid var(--bk-line-gold);border-radius:4px;box-shadow:0 8px 24px rgb(0 0 0 / .14)}
+#trail-menu:popover-open{display:grid}
+#trail-menu .trail-step{display:grid;grid-template-columns:minmax(52px,96px) 1fr auto;align-items:baseline;gap:8px;width:100%;padding:4px 8px;border:0;border-radius:4px;background:transparent;color:var(--v3-ink);text-align:left;font-size:13px}
+#trail-menu .trail-step small{font-size:11px;color:var(--v3-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trail-menu .trail-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trail-menu .trail-step em{font-style:normal;font-size:11px;color:var(--v3-red)}
+#trail-menu .trail-step.current{background:var(--v3-deep);font-weight:700}
+#trail-menu .trail-step.future{opacity:.5}
+:root[data-uni-theme=night] #trail-menu .trail-step.current{background:var(--v3-gold);color:var(--bk-selected-ink)}
+:root[data-uni-theme=night] #trail-menu .trail-step.current :is(small,em){color:inherit}
+#trail-menu .trail-step:not(.current):hover{background:var(--v3-panel)}
+#tabs,#switch,#edsw,#settings-switch,#settings-edsw,#settings-langsw,.view-seg,.motion-segments{position:relative;isolation:isolate}
+:is(#tabs,#switch,#edsw,#settings-switch,#settings-edsw,#settings-langsw,.view-seg,.motion-segments)>.motion-selection{position:absolute;display:block;z-index:0;pointer-events:none;transform-origin:left top}
+#tabs>.tab,#switch>button,#edsw>button,.view-seg>button,.motion-segments>button{position:relative;z-index:1}
+#tabs .tab.motion-sliding,:is(.seg,.eds).motion-sliding,#detail-tabs .view-seg button.motion-sliding{background:transparent;box-shadow:none}
+.uni-pane-folding-x{overflow:clip!important;min-width:0!important;will-change:transform,opacity}
+.uni-pane-folding-x>*{min-width:var(--uni-fold-size)}
+.uni-pane-folding-y{overflow:clip!important;min-height:0!important;will-change:transform,opacity}
+.uni-pane-folding-y>*{flex-shrink:0}
+:root{--m-out:cubic-bezier(.16,1,.3,1); --m-std:cubic-bezier(.2,0,0,1); --m-in:cubic-bezier(.4,0,1,1); --m-fast:160ms; --m-base:260ms;}
+:root[data-motion=on] :is(#bar button,#bar a,main button,#reading button,.trail-step,#rows>a,.rows a,.oh-card,dialog button,[popover] button,select,input){
+  transition:background-color var(--m-fast) var(--m-std),color var(--m-fast) var(--m-std),border-color var(--m-fast) var(--m-std),box-shadow var(--m-fast) var(--m-std),opacity var(--m-fast) var(--m-std),transform 110ms var(--m-std);
+}
+:root[data-motion=on] .sticky .group-head{transition:background-color var(--m-fast) var(--m-std),color var(--m-fast) var(--m-std)}
+:root[data-motion=on] .oh-card{transition:transform var(--m-base) var(--m-out),background-color var(--m-fast) var(--m-std),box-shadow var(--m-base) var(--m-out)}
+:root[data-motion=on] .oh-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--v3-gold),var(--bk-shadow)}
+:root[data-motion=on] .oh-card:active{transform:translateY(0);transition-duration:90ms}
+:root[data-motion=on] :is(#bar button,main button,#reading button,.trail-step,dialog button):not(:disabled):active{filter:brightness(.94)}
+/* A small press-in on compact controls; rows, tabs and picture buttons stay put. */
+:root[data-motion=on] :is(.chip,.query button,#detail-tools button:not([data-detail-tab]),dialog button:not([class]),[popover] button:not([class]),#bar :is(#theme,#sbsearch,#settings)):not(:disabled):active{transform:scale(.96)}
+/* Pop-ups rise into place and leave faster than they arrive. Menus under the bar drop from their corner. */
+:root[data-motion=on] :where(dialog,[popover]){
+  opacity:0;
+  transform:translateY(14px) scale(.97);
+  transition:opacity 150ms var(--m-in),transform 150ms var(--m-in),display 150ms allow-discrete,overlay 150ms allow-discrete;
+}
+:root[data-motion=on] :where(#settings-panel,#trail-menu,#range-panel){transform-origin:top right;transform:translateY(-8px) scale(.96);}
+:root[data-motion=on] :where(#global-search){transform-origin:top right;transform:scale(.97);}
+:root[data-motion=on] :where(.uni-menu){transform-origin:top left;transform:translateY(-6px) scale(.98);transition:opacity 120ms var(--m-in),transform 120ms var(--m-in),display 120ms allow-discrete,overlay 120ms allow-discrete;}
+:root[data-motion=on] :where(.uni-menu[data-side="top"]){transform-origin:bottom left;transform:translateY(6px) scale(.98);}
+:root[data-motion=on] :is(dialog[open],:popover-open){
+  opacity:1;
+  transform:none;
+  transition:opacity var(--m-base) var(--m-out),transform 300ms var(--m-out),display 300ms allow-discrete,overlay 300ms allow-discrete;
+}
+:root[data-motion=on] .uni-menu:popover-open{transition:opacity 160ms var(--m-out),transform 160ms var(--m-out),display 160ms allow-discrete,overlay 160ms allow-discrete;}
+:root[data-motion=on] :is(dialog,[popover]):not([open],:popover-open){pointer-events:none}
+:root[data-motion=on] :is(dialog,[popover])::backdrop{opacity:0;transition:opacity 180ms var(--m-std),display 180ms allow-discrete,overlay 180ms allow-discrete}
+:root[data-motion=on] :is(dialog[open],:popover-open)::backdrop{opacity:1}
+@starting-style{
+  :root[data-motion=on] :is(dialog[open]:not(#image-view),:popover-open){opacity:0;transform:translateY(14px) scale(.97)}
+  :root[data-motion=on] :is(#settings-panel,#trail-menu,#range-panel):popover-open{transform:translateY(-8px) scale(.96)}
+  :root[data-motion=on] dialog#global-search[open]{transform:scale(.97)}
+  :root[data-motion=on] .uni-menu:popover-open{opacity:0;transform:translateY(-6px) scale(.98)}
+  :root[data-motion=on] .uni-menu[data-side="top"]:popover-open{opacity:0;transform:translateY(6px) scale(.98)}
+  :root[data-motion=on] #toast:not([hidden]){opacity:0;transform:translateY(6px)}
+  :root[data-motion=on] .uni-source-tip:not([hidden]){opacity:0;transform:translateY(4px)}
+  :root[data-motion=on] .uni-source-tip[data-side="top"]:not([hidden]){transform:translateY(-4px)}
+  :root[data-motion=on] :is(dialog[open],:popover-open)::backdrop{opacity:0}
+}
+@supports selector(details::details-content){
+  :root[data-motion=on] details{interpolate-size:allow-keywords}
+  :root[data-motion=on] details::details-content{
+    block-size:0;opacity:0;overflow:clip;
+    transition:block-size 280ms var(--m-out),opacity 240ms var(--m-std),content-visibility 280ms allow-discrete;
+  }
+  :root[data-motion=on] details[open]::details-content{block-size:auto;opacity:1}
+}
+:root[data-motion=on] button.group-head::before{display:inline-block;transition:transform var(--m-base) var(--m-out)}
+:root[data-motion=on] button.group-head[aria-expanded=true]::before{content:"▸";transform:rotate(90deg)}
+:root[data-motion=on] .bk5-car::before{transition:transform var(--m-base) var(--m-out)}
+:root::view-transition-old(root),:root::view-transition-new(root){animation-duration:420ms;animation-timing-function:var(--m-std);pointer-events:none}
+/* Hover cards and the dice result fade up instead of popping in. */
+:root[data-motion=on] #toast{transition:opacity 200ms var(--m-out),transform 240ms var(--m-out)}
+:root[data-motion=on] .uni-source-tip{transition:opacity 140ms var(--m-out),transform 160ms var(--m-out)}
+/* Tick boxes: the mark grows in. */
+:root[data-motion=on] :where(input[type=checkbox],input[type=radio])::after{scale:.4;transition:opacity 140ms var(--m-std),scale 220ms var(--m-out)}
+:root[data-motion=on] :where(input[type=checkbox],input[type=radio]):checked::after{scale:1}
+/* Pictures settle in once they have loaded. */
+:root[data-motion=on] .bk-card-emblem:not([data-kind="image"]) img{opacity:0}
+:root[data-motion=on] :is(.bk-card-emblem,.oh-art) img{transition:opacity 260ms var(--m-std)}
+:root[data-motion=on] .oh-thumb img{transition:opacity 260ms var(--m-std),transform 180ms var(--m-out)}
+:root::view-transition{pointer-events:none}
+@media(max-width:800px){#footsteps{padding-inline:max(6px,env(safe-area-inset-left,0px))}}
+@media(max-width:480px){#footsteps .trail-to small{display:none} #trail-menu .trail-step{min-height:36px;padding:6px 10px}}
+@media(max-width:380px){#footsteps{gap:4px} #footsteps>button:is(#trail-back,#trail-forward){padding:0 8px 0 6px} #trail-more .trail-more-label{display:none}}
+@media(max-width:760px){
+  :root[data-motion=on] .reader-toc{
+    opacity:0;transform:translateX(-14px);
+    transition:opacity 140ms var(--m-in),transform 140ms var(--m-in),display 140ms allow-discrete;
+  }
+  :root[data-motion=on] .reader-layout:not(.toc-open) .reader-toc{pointer-events:none}
+  :root[data-motion=on] .reader-layout.toc-open .reader-toc{
+    opacity:1;transform:none;
+    transition:opacity 200ms var(--m-out),transform 220ms var(--m-out),display 220ms allow-discrete;
+  }
+  @starting-style{
+    :root[data-motion=on] .reader-layout.toc-open .reader-toc{opacity:0;transform:translateX(-14px)}
+  }
+}
+:root[data-motion=on] .reader-toc-scrim{opacity:0;transition:opacity 140ms var(--m-in),display 140ms allow-discrete}
+:root[data-motion=on] .toc-open .reader-toc-scrim{opacity:1;transition:opacity 200ms var(--m-out),display 200ms allow-discrete}
+@starting-style{
+  :root[data-motion=on] .toc-open .reader-toc-scrim{opacity:0}
+}
+
+/* Selected controls with no previous fill, or too little separation at night. */
+:root{--pick-fill:var(--v3-deep); --pick-text:var(--v3-red); --pick-edge:var(--v3-red);}
+:root[data-uni-theme=night]{--pick-fill:var(--v3-gold); --pick-text:var(--bk-selected-ink); --pick-edge:var(--v3-gold);}
+#filters .columns button[aria-pressed=true],
+#quick select[data-picked],
+#reading .reader-toc .bk5-cur>a,#reading .reader-toc .bk5-cur-sec{
+  color:var(--pick-text);background-color:var(--pick-fill);box-shadow:inset 0 -2px var(--pick-edge);
+}
+#quick select[data-picked]{background-image:var(--uni-chevron-img-picked);}
+#quick select[data-picked][data-uni-open="1"]{background-image:var(--uni-chevron-img-picked-up);}
+#reading .reader-toc :is(.bk5-cur>a,.bk5-cur-sec){border-radius:4px;font-weight:650}
+#settings-panel .setting-plain:has(input:checked){color:var(--v3-red);font-weight:600}
+:root[data-motion=on] #detail-tabs .view-seg button.motion-sliding{background:transparent;box-shadow:none}
+#reading .motion-segments>button.motion-sliding{background:transparent;box-shadow:none}
+:root[data-motion=off] *, :root[data-motion=off] *::before, :root[data-motion=off] *::after{
+  transition:none!important;animation:none!important;
+}

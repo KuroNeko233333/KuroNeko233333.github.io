@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="leather" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5c1816"/>
+      <stop offset="0.52" stop-color="#38100e"/>
+      <stop offset="1" stop-color="#240a09"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="12" y1="10" x2="24" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5dda0"/>
+      <stop offset="1" stop-color="#cfa856"/>
+    </linearGradient>
+  </defs>
+  <path d="M6.5 3H24.5A2.5 2.5 0 0 1 27 5.5V26.5A2.5 2.5 0 0 1 24.5 29H6.5A1.5 1.5 0 0 1 5 27.5V4.5A1.5 1.5 0 0 1 6.5 3Z" fill="url(#leather)"/>
+  <path d="M6.5 3H9V29H6.5A1.5 1.5 0 0 1 5 27.5V4.5A1.5 1.5 0 0 1 6.5 3Z" fill="#1e0706" fill-opacity=".62"/>
+  <path d="M5.6 9H8.6M5.6 16H8.6M5.6 23H8.6" stroke="#c9a55a" stroke-width="1.1" stroke-opacity=".72"/>
+  <path d="M6.5 3H24.5A2.5 2.5 0 0 1 27 5.5V26.5A2.5 2.5 0 0 1 24.5 29H6.5A1.5 1.5 0 0 1 5 27.5V4.5A1.5 1.5 0 0 1 6.5 3ZM9 3.4V28.6" fill="none" stroke="#d9b96a" stroke-width="1.4"/>
+  <path d="M13 7H23M13 25H23" stroke="#c9a55a" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".85"/>
+  <path d="M18 10L24 16L18 22L12 16Z" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-linejoin="miter"/>
+  <path d="M18 13.1L20.9 16L18 18.9L15.1 16Z" fill="url(#gold)"/>
+</svg>

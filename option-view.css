@@ -1,0 +1,91 @@
+/* Spells, items and options: rulebook content on the shared card skeleton (`kit/card.css`). */
+.bk-spell { background-color: var(--v3-card); }
+.bk-card .stats__wrp-h-source { flex: none; align-self: start; justify-self: end; padding-top: 4px; }
+.bk-card-emblem .bk-img-status { z-index: 1; }
+.bk-card .ve-stats__h-name { font-family: var(--bk-heading-font); font-weight: 900; color: var(--bk-head); overflow-wrap: anywhere; }
+.bk-card .ve-stats__eh-name { font: italic 400 14px/.85 var(--bk-latin-font); color: var(--v3-ink2); }
+.bk-card-tag[data-bk-rarity] { color: var(--bk-item-ink); background: var(--bk-item-tint); }
+.bk-card .entry-title-inner:not(.tag) { font-family: var(--bk-heading-font); font-weight: 900; color: var(--bk-head); }
+.bk-card .ve-rd__table th { font-size: 11px; font-weight: 600; color: var(--bk-text-table-heading); background: var(--v3-deep); border-bottom: 1px solid var(--bk-gold); }
+.bk-card .ve-rd__table > tbody > tr:nth-child(even) > td { background-color: var(--bk-row-stripe); }
+.bk-card .ve-rd__table > tbody > tr > td:first-child { font-family: var(--bk-heading-font); font-weight: 900; color: var(--bk-head); font-variant-numeric: tabular-nums; }
+
+.bk-opt .bk-opt-en { font: italic 400 13px var(--bk-latin-font); color: var(--v3-ink2); }
+.bk-opt-list-icon,
+.bk-opt-list-icon svg,
+.bk-opt-filter svg { display: inline-block; flex: none; width: 14px; height: 14px; color: var(--bk-head); }
+.bk-opt-list-icon, .bk-opt-filter svg { vertical-align: -2px; margin-inline-end: 4px; }
+.bk-opt-filter[aria-pressed="true"] svg { color: inherit; }
+
+.option-icon svg {width:16px;height:16px;vertical-align:-3px;color:var(--bk-head);margin-inline-end:4px;}
+[data-page=spells] .rows .rarity {width:92px;}
+.spell-level {flex:none;color:var(--muted);font-size:12px;width:38px;text-align:center;}
+.option-drop {display:inline-flex;align-items:center;gap:5px;padding-right:7px;}
+.option-drop[aria-pressed=true] .uni-chevron {color:currentColor;opacity:.95;}
+.option-drop[aria-expanded=true]:not([aria-pressed=true]) {background-color:var(--v3-panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--v3-gold);}
+[data-page=races] .rows a {position:relative;padding-left:32px;}
+[data-page=races] .rows .family-child {padding-left:44px;}
+.family-toggle {position:absolute;left:3px;top:50%;transform:translateY(-50%);width:26px;height:30px;border:0;background:transparent;color:var(--muted);}
+.family-count {font-size:12px;font-weight:400;margin-left:6px;color:var(--muted);}
+#family-sort {display:flex;flex:none;height:24px;}
+#family-sort button {flex:1;border:0;color:var(--muted);}
+#family-sort [aria-pressed=true] {font-weight:700;color:var(--bk-head);}
+#detail .bk-card :is(ul,ol) {margin:4px 0 8px;}
+#detail .bk-card :is(ul:not(.ve-rd__list-hang-notitle),ol) {padding-inline-start:1.6em;}
+#detail .bk-card li {margin:2px 0;}
+#detail .bk-card .ve-rd__b-inset>p {margin:0;}
+#detail .bk-card .ve-rd__h--2-inset-no-name {height:22px;}
+#detail .bk-card .pronunciation {display:inline-grid;place-items:center;width:25px;height:24px;margin:0 0 5px 5px;padding:0;}
+[data-page=optionalfeatures] .bk-card .ve-stats__th-name {position:relative;}
+[data-page=optionalfeatures] .bk-card .ve-stats__th-name::after {content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--bk-gold) 12%,var(--bk-gold) 88%,transparent);}
+[data-page=optionalfeatures] #detail .bk-card .ve-pt-3 {padding-top:10px;}
+
+.bk-card .ve-split-v-end {display:flex;align-items:flex-end;justify-content:space-between;}
+/* Each renderer row spans the detail column. Its nested rule tables retain their natural widths. */
+#detail > .bk-card {width:100%;table-layout:fixed;}
+#detail .bk-spell {background:transparent;}
+#detail .bk-spell .l5-upcast {margin:16px 0 4px;padding:12px 16px;border-radius:0;border-left:2px solid var(--v3-gold);background:var(--bk-page-upcast-bg,rgba(130,60,0,.05));}
+#detail .bk-card .ve-rd__table caption {caption-side:top;color:var(--v3-red);font-size:14px;font-weight:600;text-align:left;padding:0 0 6px;margin-left:5px;}
+#detail .bk-card .ve-rd__table th {background:var(--v3-deep);text-align:left;}
+#detail .bk-card>.ve-rd__b:last-child,#detail .bk-card td>.ve-rd__b:last-child {margin-bottom:0;}
+[data-page=optionalfeatures] #detail .entry-title-inner {font-family:var(--bk-heading-font);font-weight:900;color:var(--bk-head);}
+.feature-badge {background:var(--v3-deep);color:var(--bk-head);font-weight:700;border-radius:3px;padding:0 4px;}
+[data-page=races] .catalog {--race-columns:32px minmax(0,1.7fr) minmax(46px,.9fr) minmax(46px,.5fr) 63px;}
+[data-page=races] .catalog[data-tiers="1"] {--race-columns:32px minmax(0,1.7fr) minmax(46px,.9fr) minmax(46px,.5fr) 52px 63px;}
+[data-page=races] #family-sort,[data-page=races] #rows a {display:grid;grid-template-columns:var(--race-columns);gap:8px;padding-inline:10px;}
+[data-page=races] #family-sort button {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@media (max-width: 560px) {
+  [data-page=spells] .rows .rarity {width:auto;max-width:86px;}
+  [data-page=races] .catalog {--race-columns:28px minmax(0,1.8fr) minmax(52px,.85fr) 56px;}
+  [data-page=races] .catalog[data-tiers="1"] {--race-columns:28px minmax(0,1.8fr) minmax(48px,.8fr) 46px 54px;}
+  [data-page=races] #rows a > .rarity,[data-page=races] #family-sort button[data-sort="size"] {display:none;}
+}
+[data-page=races] #family-sort {padding-right:calc(10px + var(--race-scrollbar,0px));}
+[data-page=races] #family-sort button {padding-inline:0;}
+[data-page=races] #family-sort button:last-child {text-align:right;}
+[data-page=races] #rows a {height:38px;}
+[data-page=races] #rows .family-toggle {position:static;grid-column:1;transform:none;justify-items:start;padding:0 2px;}
+[data-page=races] #rows .row-name {grid-column:2;}
+[data-page=races] #rows .family-child .row-name::before {content:"↳";margin-right:3px;color:var(--muted);}
+.race-ability {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted);}
+[data-page=races] #rows .rarity {max-width:none;}
+.family-toggle {display:grid;place-items:center;font-size:0;cursor:pointer;}
+.family-toggle::before {content:"";border:4px solid transparent;border-right:0;border-left:6px solid currentColor;}
+.family-toggle[aria-expanded=true]::before {transform:rotate(90deg);}
+#family-sort {height:28px;}
+#family-sort button {background:transparent;border-radius:0;}
+#family-sort button {flex:1;text-align:left;padding-inline:8px;font-size:12px;font-weight:400;}
+#family-sort button[aria-pressed=true] {color:var(--v3-ink2);}
+[data-uni-theme=night] #detail .bk-spell .l5-upcast {background:color-mix(in srgb,var(--bk-head) 5%,transparent);}
+.bk-card .pronunciation {align-self:end;margin:0 0 2px 6px;border-radius:4px;padding:1px 4px;font:12px/1.2 var(--nt-font);}
+#detail :is(.bk-card,.bk-mon,.card-supplement) .ve-rd__h-toggle {display:inline-grid;place-items:center;vertical-align:middle;width:18px;height:18px;opacity:0;cursor:pointer;color:var(--v3-ink2);margin-left:4px;}
+#detail :is(.bk-card,.bk-mon,.card-supplement) .ve-rd__h:hover .ve-rd__h-toggle,#detail :is(.bk-card,.bk-mon,.card-supplement) .ve-rd__h-toggle:focus-visible,#detail .ve-rd__h-toggle[aria-expanded="false"] {opacity:1;}
+.ve-rd__h-toggle[aria-expanded="false"] .uni-chevron {transform:rotate(-90deg);}
+@media (hover: none), (pointer: coarse) {
+  #detail :is(.bk-card,.bk-mon,.card-supplement) .ve-rd__h-toggle {opacity:.68;width:30px;height:30px;}
+}
+#detail .bk-card h3.ve-rd__h--2 {font-size:16px;line-height:24px;margin:6px 0 2px;color:var(--bk-head);}
+#detail .bk-card .ve-rd__b-inset {margin:8px 0 12px;padding:12px 16px;background:var(--v3-panel);box-shadow:inset 3px 0 var(--v3-gold);border-radius:0 3px 3px 0;}
+#detail .bk-card .ve-rd__h--2-inset {display:flex;font-size:17.6px;line-height:1.85;margin-top:6px;color:var(--bk-head);}
+[data-uni-theme=night] #detail .bk-card {background-color:var(--v3-card);}
+[data-uni-theme=night] #family-sort [aria-pressed=true] {background:var(--v3-gold);color:var(--v3-paper);}

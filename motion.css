@@ -1,0 +1,48 @@
+/* Motion of rulebook-only parts, and selected states the kit does not know. */
+/* A small press-in on compact controls; rows, tabs and picture buttons stay put. */
+:root[data-motion=on] .manual-secondary:not(:disabled):active{transform:scale(.96)}
+:root[data-motion=on] :where(#monster-tools){transform-origin:top left;transform:translateY(-6px) scale(.98);}
+@starting-style{
+  :root[data-motion=on] #monster-tools:popover-open{transform:translateY(-6px) scale(.98)}
+  :root[data-motion=on] :is(#preview,#dice-box):not([hidden]){opacity:0;transform:translateY(6px)}
+}
+:root[data-motion=on] .family-toggle::before{display:inline-block;transition:transform var(--m-base) var(--m-out)}
+:root[data-motion=on] .class-focus{animation-duration:750ms}
+/* Hover cards and the dice result fade up instead of popping in. */
+:root[data-motion=on] :is(#preview,#dice-box){transition:opacity 200ms var(--m-out),transform 240ms var(--m-out)}
+:root[data-motion=on] #dice-box{transform-origin:bottom right}
+/* Pictures settle in once they have loaded. */
+:root[data-motion=on] .bk-mon-portrait:not([data-kind]) img,
+:root[data-motion=on] .bk-class-art:not([data-kind="ready"]) img{opacity:0}
+:root[data-motion=on] :is(.bk-mon-portrait,.bk-class-art) img{transition:opacity 260ms var(--m-std)}
+
+@media(max-width:1240px){
+  :root[data-motion=on] .class-list{
+    opacity:0;transform:translateX(-14px);
+    transition:opacity 140ms var(--m-in),transform 140ms var(--m-in),display 140ms allow-discrete;
+  }
+  :root[data-motion=on] .class-page:not(.list-open) .class-list{pointer-events:none}
+  :root[data-motion=on] .class-page.list-open .class-list{
+    opacity:1;transform:none;
+    transition:opacity 200ms var(--m-out),transform 220ms var(--m-out),display 220ms allow-discrete;
+  }
+  @starting-style{
+    :root[data-motion=on] .class-page.list-open .class-list{opacity:0;transform:translateX(-14px)}
+  }
+}
+:root[data-motion=on] .class-list-scrim{opacity:0;transition:opacity 140ms var(--m-in),display 140ms allow-discrete}
+:root[data-motion=on] .list-open .class-list-scrim{opacity:1;transition:opacity 200ms var(--m-out),display 200ms allow-discrete}
+@starting-style{
+  :root[data-motion=on] .list-open .class-list-scrim{opacity:0}
+}
+#family-sort button[aria-pressed=true],
+#detail .scale-button[aria-pressed=true],
+#reading .n4-more[aria-expanded=true],
+#reading .sg-tab.on,
+#encounter-workspace .enc-mon button[aria-pressed=true],
+.cr-page :is(.cr-field,.cr-trait):has(input:checked),
+.cr-page #msbcr tbody tr[aria-current=true]{
+  color:var(--pick-text);background-color:var(--pick-fill);box-shadow:inset 0 -2px var(--pick-edge);
+}
+.family-toggle::before{content:"▸";display:inline-block}
+.family-toggle[aria-expanded=true]::before{transform:rotate(90deg)}
